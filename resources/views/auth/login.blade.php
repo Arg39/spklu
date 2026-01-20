@@ -1,4 +1,4 @@
-@extends('templates.layout')
+@extends('layouts.app')
 
 @section('title', 'Login')
 @section('body_class', 'auth')
@@ -19,7 +19,7 @@
 
         <!-- Right / Login -->
         <div class="md:w-1/3 bg-white flex justify-center items-center p-6 md:p-10">
-            <form class="bg-white w-full max-w-md" autocomplete="off" method="POST" action="{{ route('login.store') }}"
+            <form class="bg-white w-full max-w-md" autocomplete="off" method="POST" action="{{ route('login') }}"
                 novalidate>
                 @csrf
 
@@ -38,11 +38,12 @@
                     </div>
                 @endif
 
-                <label for="email" class="block text-xs font-normal text-gray-700 mb-1">Email/NIP</label>
-                <input id="email" name="email" type="text" placeholder="Email/NIP"
+                <label for="login" class="block text-xs font-normal text-gray-700 mb-1">Email/NIP</label>
+                <input id="login" name="login" type="text" placeholder="Email/NIP"
                     class="w-full rounded-md border border-gray-300 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 px-3 py-2 mb-1 text-gray-700 placeholder-gray-400 outline-none"
-                    required value="{{ old('email') }}" autofocus>
-                @error('email')
+                    required value="{{ old('login') }}" autofocus>
+
+                @error('login')
                     <small class="block mb-4 text-sm text-red-600">{{ $message }}</small>
                 @else
                     <div class="mb-5"></div>
@@ -60,11 +61,27 @@
                         <x-icons name="eye-off" class="h-5 w-5" id="eyeOffIcon" />
                     </button>
                 </div>
+
                 @error('password')
                     <small class="block mb-4 text-sm text-red-600">{{ $message }}</small>
                 @else
                     <div class="mb-5"></div>
                 @enderror
+
+                <div class="flex items-center justify-between mb-5">
+                    <label class="inline-flex items-center gap-2 text-xs text-gray-600 select-none">
+                        <input type="checkbox" name="remember" value="1" checked
+                            class="rounded border-gray-300 text-blue-600 focus:ring-blue-600">
+                        Remember me
+                    </label>
+
+                    @if (Route::has('password.request'))
+                        <a href="{{ route('password.request') }}"
+                            class="text-xs text-gray-500 hover:text-gray-700 underline underline-offset-2">
+                            Forgot password?
+                        </a>
+                    @endif
+                </div>
 
                 <button type="submit"
                     class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-md py-3">

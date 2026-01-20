@@ -45,15 +45,15 @@ Aplikasi **SPKLU** berbasis **Laravel 12** (PHP 8.2+) dengan bundler frontend **
 
 ### Backend
 
--   PHP **^8.2**
--   Composer
--   Database (sesuaikan dengan `.env`)
-    -   Disarankan: SQLite/MySQL/MariaDB/PostgreSQL
+- PHP **^8.2**
+- Composer
+- Database (sesuaikan dengan `.env`)
+    - Disarankan: SQLite/MySQL/MariaDB/PostgreSQL
 
 ### Frontend
 
--   Node.js (disarankan versi LTS terbaru)
--   npm
+- Node.js (disarankan versi LTS terbaru)
+- npm
 
 ---
 
@@ -72,11 +72,60 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-### 3) Konfigurasi database
+#### Penyesuaian `.env` terhadap `.env.example`
 
-Atur koneksi database pada `.env`, lalu jalankan migrasi:
+Sesuaikan beberapa nilai environment agar sesuai kebutuhan lokal maupun default Laravel:
+
+- APP_URL untuk server lokal (artisan serve memakai port 8000):
+
+```ini
+APP_URL=http://localhost:8000
+```
+
+- Kredensial database:
+
+```ini
+DB_CONNECTION=your_db
+DB_HOST=your_host
+DB_PORT=your_port
+```
+
+- Session driver:
+
+```ini
+SESSION_DRIVER=file
+```
+
+Aktifkan cookie aman di produksi (HTTPS):
+
+```ini
+SESSION_SECURE_COOKIE=true
+```
+
+- Queue & cache menggunakan database:
+
+```ini
+QUEUE_CONNECTION=database
+CACHE_STORE=database
+```
+
+### 3) Konfigurasi database dan tabel pendukung
+
+Jika memakai driver berbasis database (CACHE_STORE, QUEUE_CONNECTION, atau SESSION_DRIVER=database), buat tabel pendukung ini sebelum migrasi:
 
 ```bash
+# Cache (tabel: cache)
+php artisan cache:table
+
+# Queue (tabel: jobs, job_batches, failed_jobs)
+php artisan queue:table
+php artisan queue:batches-table
+php artisan queue:failed-table
+
+# Session (tabel: sessions) — hanya jika SESSION_DRIVER=database
+php artisan session:table
+
+# Jalankan semua migrasi
 php artisan migrate
 ```
 
@@ -140,7 +189,8 @@ composer run dev
 
 ## Catatan
 
--   Pastikan `.env` sudah benar sebelum migrasi.
--   Untuk produksi, jalankan build frontend terlebih dahulu (`npm run build`) dan gunakan konfigurasi web server sesuai kebutuhan.
+- Pastikan `.env` sudah benar sebelum migrasi.
+- Jika menggunakan SESSION_DRIVER=file, pastikan direktori `storage/framework/sessions` writable.
+- Untuk produksi, jalankan build frontend terlebih dahulu (`npm run build`) dan gunakan konfigurasi web server sesuai kebutuhan.
 
 ---
