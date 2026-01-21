@@ -39,6 +39,9 @@
 
         // Active navigation key from pages
         $activeNav = trim((string) $__env->yieldContent('active_nav'));
+
+        // Load navigation structure
+        $nav = include resource_path('views/layouts/navigations/nav.php');
     @endphp
 
     <div class="app-shell flex min-h-screen">
@@ -47,8 +50,8 @@
             @if ($sidebarSection !== '')
                 {!! $sidebarSection !!}
             @else
-                {{-- Pass the active navigation key into sidebar --}}
-                @includeIf('layouts.navigations.sidebar', ['activeNav' => $activeNav])
+                {{-- Pass the active navigation key and nav structure into sidebar --}}
+                @includeIf('layouts.navigations.sidebar', ['activeNav' => $activeNav, 'nav' => $nav])
             @endif
         @endif
 
