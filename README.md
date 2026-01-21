@@ -1,59 +1,18 @@
 # SPKLU
 
-Aplikasi **SPKLU** berbasis **Laravel 12** (PHP 8.2+) dengan bundler frontend **Vite 7** dan **Tailwind CSS 4**.
+Aplikasi **SPKLU** berbasis **Laravel** untuk proyek di **PT. PLN Nusa Daya**, yang dirancang untuk mengelola sistem Stasiun Pengisian Kendaraan Listrik Umum dan akan terintegrasi dengan G20.
 
 ---
 
 ## Stack & Versi
 
-### Backend
-
 <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" />
 <img src="https://img.shields.io/badge/Laravel-12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" />
 <img src="https://img.shields.io/badge/Composer-2.x-885630?style=for-the-badge&logo=composer&logoColor=white" />
-
-### Composer Packages
-
-<img src="https://img.shields.io/badge/laravel%2Fframework-%5E12.0-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" />
-<img src="https://img.shields.io/badge/laravel%2Ftinker-%5E2.10.1-1F2937?style=for-the-badge" />
-
-### Dev Tools
-
 <img src="https://img.shields.io/badge/phpunit%2Fphpunit-%5E11.5.3-3C9CD7?style=for-the-badge&logo=phpunit&logoColor=white" />
-<img src="https://img.shields.io/badge/laravel%2Fpint-%5E1.24-1F2937?style=for-the-badge" />
-<img src="https://img.shields.io/badge/laravel%2Fsail-%5E1.41-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-<img src="https://img.shields.io/badge/nunomaduro%2Fcollision-%5E8.6-1F2937?style=for-the-badge" />
-<img src="https://img.shields.io/badge/fakerphp%2Ffaker-%5E1.23-1F2937?style=for-the-badge" />
-<img src="https://img.shields.io/badge/mockery%2Fmockery-%5E1.6-1F2937?style=for-the-badge" />
-<img src="https://img.shields.io/badge/laravel%2Fboost-%5E1.8-1F2937?style=for-the-badge" />
-<img src="https://img.shields.io/badge/laravel%2Fpail-%5E1.2.2-1F2937?style=for-the-badge" />
-
-### Frontend
-
 <img src="https://img.shields.io/badge/Node.js-LTS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
-<img src="https://img.shields.io/badge/npm-latest-CB3837?style=for-the-badge&logo=npm&logoColor=white" />
 <img src="https://img.shields.io/badge/Vite-%5E7.0.7-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
 <img src="https://img.shields.io/badge/TailwindCSS-%5E4.0.0-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-<img src="https://img.shields.io/badge/%40tailwindcss%2Fvite-%5E4.0.0-06B6D4?style=for-the-badge" />
-<img src="https://img.shields.io/badge/laravel--vite--plugin-%5E2.0.0-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" />
-<img src="https://img.shields.io/badge/axios-%5E1.11.0-5A29E4?style=for-the-badge&logo=axios&logoColor=white" />
-<img src="https://img.shields.io/badge/concurrently-%5E9.0.1-1F2937?style=for-the-badge" />
-
----
-
-## Requirement
-
-### Backend
-
-- PHP **^8.2**
-- Composer
-- Database (sesuaikan dengan `.env`)
-    - Disarankan: SQLite/MySQL/MariaDB/PostgreSQL
-
-### Frontend
-
-- Node.js (disarankan versi LTS terbaru)
-- npm
 
 ---
 
