@@ -3,6 +3,9 @@
 @section('title', 'dashboard')
 @section('body_class', 'dashboard')
 
+{{-- Set active navigation key --}}
+@section('active_nav', 'dashboard')
+
 @push('styles')
 @endpush
 

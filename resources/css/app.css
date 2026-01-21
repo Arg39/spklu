@@ -1,3 +1,152 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.app-shell {
+    /* root layout */
+}
+
+.app-sidebar {
+    width: 16rem;
+    /* 256px */
+    transition: width 200ms ease;
+    overflow: hidden;
+    /* Smoothens width transitions */
+    will-change: width;
+}
+
+.app-main {
+    min-width: 0;
+}
+
+body.sidebar-collapsed .app-sidebar {
+    width: 4rem;
+    /* 64px */
+}
+
+/* Sembunyikan label saat collapsed - smooth collapse instead of display:none */
+.app-sidebar .sidebar-label {
+    transition:
+        opacity 180ms ease,
+        max-width 200ms ease;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+    /* Enough space when expanded; adjusted by collapse */
+    max-width: 12rem;
+}
+
+/* ...existing code... */
+body.sidebar-collapsed .app-sidebar .sidebar-label {
+    /* Replaces display:none to avoid layout jump */
+    opacity: 0;
+    max-width: 0;
+}
+/* ...existing code... */
+
+/* Pusatkan item saat collapsed */
+/* Removed center alignment to avoid icon jump; keep left alignment */
+body.sidebar-collapsed .app-sidebar .nav-item {
+    justify-content: flex-start;
+    /* Trim spacing when labels are collapsed */
+    gap: 0;
+}
+
+/* Pusatkan dan hilangkan indent submenu saat collapsed */
+body.sidebar-collapsed .app-sidebar .submenu a {
+    justify-content: flex-start;
+    padding-left: 0.75rem;
+    /* override pl-10 to px-3 */
+}
+
+/* Sembunyikan chevron dropdown saat collapsed */
+body.sidebar-collapsed .app-sidebar .dropdown-chevron {
+    display: none;
+}
+
+/* Switcher area di header sidebar */
+.app-sidebar .collapse-only {
+    display: none;
+}
+
+body.sidebar-collapsed .app-sidebar .collapse-only {
+    display: flex;
+}
+
+body.sidebar-collapsed .app-sidebar .expand-only {
+    display: none;
+}
+
+/* Icon switch animations */
+.icon-switch {
+    transition:
+        transform 200ms ease,
+        opacity 200ms ease;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+}
+
+.icon-switch-out {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.85);
+}
+
+.icon-switch-in-pre {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.85);
+}
+
+.icon-switch-in {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* Dropdown: hide submenu when sidebar collapsed */
+body.sidebar-collapsed .app-sidebar [data-dropdown-menu] {
+    display: none !important;
+}
+
+/* ---- Nav category grouping ---- */
+.app-sidebar .nav-group {
+    /* spacing between groups */
+    margin-top: 0.25rem;
+}
+
+.app-sidebar .category-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* subtle separation */
+}
+
+.app-sidebar .category-label {
+    transition:
+        opacity 180ms ease,
+        max-width 200ms ease;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+    max-width: 12rem;
+}
+
+.app-sidebar .category-dot {
+    display: none;
+}
+
+/* Collapse behavior: hide label, show dot as separator */
+body.sidebar-collapsed .app-sidebar .category-label {
+    opacity: 0;
+    max-width: 0;
+}
+
+body.sidebar-collapsed .app-sidebar .category-header {
+    justify-content: flex-start;
+    gap: 0;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    padding-left: 0.75rem;
+}
+
+body.sidebar-collapsed .app-sidebar .category-dot {
+    display: inline-block;
+}

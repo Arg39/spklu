@@ -21,57 +21,6 @@
     {{-- Global styles --}}
     @stack('styles')
 
-    <!-- Sidebar layout styles -->
-    <style>
-        .app-shell {
-            /* root layout */
-        }
-
-        .app-sidebar {
-            width: 16rem;
-            /* 256px */
-            transition: width 200ms ease;
-            overflow: hidden;
-        }
-
-        .app-main {
-            min-width: 0;
-        }
-
-        body.sidebar-collapsed .app-sidebar {
-            width: 4rem;
-            /* 64px */
-        }
-
-        /* Sembunyikan label saat collapsed */
-        .app-sidebar .sidebar-label {
-            transition: opacity 150ms ease;
-            white-space: nowrap;
-        }
-
-        body.sidebar-collapsed .app-sidebar .sidebar-label {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        /* Pusatkan item saat collapsed */
-        body.sidebar-collapsed .app-sidebar .nav-item {
-            justify-content: center;
-        }
-
-        /* Switcher area di header sidebar */
-        .app-sidebar .collapse-only {
-            display: none;
-        }
-
-        body.sidebar-collapsed .app-sidebar .collapse-only {
-            display: flex;
-        }
-
-        body.sidebar-collapsed .app-sidebar .expand-only {
-            display: none;
-        }
-    </style>
 </head>
 
 <body class="@yield('body_class', '') min-h-screen bg-gray-50 text-gray-900">
@@ -87,6 +36,9 @@
         if ($sidebarSection !== '') {
             $shouldShowSidebar = true;
         }
+
+        // Active navigation key from pages
+        $activeNav = trim((string) $__env->yieldContent('active_nav'));
     @endphp
 
     <div class="app-shell flex min-h-screen">
@@ -95,7 +47,8 @@
             @if ($sidebarSection !== '')
                 {!! $sidebarSection !!}
             @else
-                @includeIf('layouts.navigations.sidebar')
+                {{-- Pass the active navigation key into sidebar --}}
+                @includeIf('layouts.navigations.sidebar', ['activeNav' => $activeNav])
             @endif
         @endif
 
@@ -177,16 +130,90 @@
                 if (saved === 'collapsed') body.classList.add('sidebar-collapsed');
             } catch (e) {}
 
+            function closeAllDropdowns() {
+                document.querySelectorAll('.app-sidebar [data-dropdown]').forEach(group => {
+                    const menu = group.querySelector('[data-dropdown-menu]');
+                    const chevron = group.querySelector('.dropdown-chevron');
+                    if (menu) menu.hidden = true;
+                    if (chevron) chevron.classList.remove('rotate-180');
+                });
+            }
+
             document.addEventListener('click', function(e) {
                 const btn = e.target.closest('[data-sidebar-toggle]');
                 if (!btn) return;
-                body.classList.toggle('sidebar-collapsed');
-                try {
-                    localStorage.setItem(
-                        STORAGE_KEY,
-                        body.classList.contains('sidebar-collapsed') ? 'collapsed' : 'expanded'
-                    );
-                } catch (e) {}
+
+                // animate current icon out
+                const currentIcon = btn.querySelector('svg[data-icon]');
+                if (currentIcon) {
+                    currentIcon.classList.add('icon-switch-out');
+                }
+
+                // wait a bit, then toggle and animate the next visible icon in
+                setTimeout(() => {
+                    body.classList.toggle('sidebar-collapsed');
+
+                    try {
+                        localStorage.setItem(
+                            STORAGE_KEY,
+                            body.classList.contains('sidebar-collapsed') ? 'collapsed' : 'expanded'
+                        );
+                    } catch (e) {}
+
+                    // close dropdowns when collapsing
+                    if (body.classList.contains('sidebar-collapsed')) {
+                        closeAllDropdowns();
+                    }
+
+                    // pick the now-visible toggle button
+                    const otherBtn = body.classList.contains('sidebar-collapsed') ?
+                        document.querySelector('.app-sidebar .collapse-only [data-sidebar-toggle]') :
+                        document.querySelector('.app-sidebar .expand-only [data-sidebar-toggle]');
+
+                    const otherIcon = otherBtn ? otherBtn.querySelector('svg[data-icon]') : null;
+                    if (otherIcon) {
+                        otherIcon.classList.add('icon-switch-in-pre');
+                        // force reflow to ensure transition starts
+                        void otherIcon.offsetWidth;
+                        otherIcon.classList.add('icon-switch-in');
+                        setTimeout(() => {
+                            otherIcon.classList.remove('icon-switch-in-pre', 'icon-switch-in');
+                        }, 220);
+                    }
+
+                    if (currentIcon) {
+                        currentIcon.classList.remove('icon-switch-out');
+                    }
+                }, 150);
+            });
+
+            // Dropdown behavior
+            document.addEventListener('click', function(e) {
+                const toggle = e.target.closest('[data-dropdown-toggle]');
+                if (!toggle) return;
+
+                // Prevent interacting with dropdown when collapsed
+                if (document.body.classList.contains('sidebar-collapsed')) return;
+
+                const group = toggle.closest('[data-dropdown]');
+                if (!group) return;
+                const menu = group.querySelector('[data-dropdown-menu]');
+                const chevron = group.querySelector('.dropdown-chevron');
+
+                const willOpen = menu ? menu.hidden : false;
+
+                // close other dropdowns (optional: keep multiple open by removing this loop)
+                document.querySelectorAll('.app-sidebar [data-dropdown]').forEach(other => {
+                    if (other !== group) {
+                        const m = other.querySelector('[data-dropdown-menu]');
+                        const c = other.querySelector('.dropdown-chevron');
+                        if (m) m.hidden = true;
+                        if (c) c.classList.remove('rotate-180');
+                    }
+                });
+
+                if (menu) menu.hidden = !willOpen;
+                if (chevron) chevron.classList.toggle('rotate-180', willOpen);
             });
         })();
     </script>
