@@ -24,9 +24,6 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        // Force 'remember me' so user doesn't need to click the checkbox
-        $request->merge(['remember' => true]);
-
         // Lakukan proses autentikasi sesuai LoginRequest
         $request->authenticate();
 
@@ -34,7 +31,8 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         // Redirect ke dashboard (atau intended url bila ada)
-        return redirect()->intended(route('dashboard'));
+        return redirect()->intended(route('dashboard'))
+            ->with('success', 'Login berhasil.');
     }
 
     /**
@@ -49,6 +47,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerateToken();
 
         // Arahkan ke halaman login (bukan "/" yang kamu redirect lagi ke login)
-        return redirect()->route('login');
+        return redirect()->route('login')
+            ->with('success', 'Anda telah logout.');
     }
 }

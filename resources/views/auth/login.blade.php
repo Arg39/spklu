@@ -69,16 +69,10 @@
                 @enderror
 
                 <div class="flex items-center justify-between mb-5">
-                    <label class="inline-flex items-center gap-2 text-xs text-gray-600 select-none">
-                        <input type="checkbox" name="remember" value="1" checked
-                            class="rounded border-gray-300 text-blue-600 focus:ring-blue-600">
-                        Remember me
-                    </label>
-
                     @if (Route::has('password.request'))
                         <a href="{{ route('password.request') }}"
                             class="text-xs text-gray-500 hover:text-gray-700 underline underline-offset-2">
-                            Forgot password?
+                            Lupa password?
                         </a>
                     @endif
                 </div>
@@ -89,13 +83,15 @@
                 </button>
 
                 {{-- Info bantuan lupa password --}}
-                <p class="mt-4 text-center text-xs text-gray-500">
+                {{-- <p class="mt-4 text-center text-xs text-gray-500">
                     Lupa password? Silakan hubungi admin.
-                </p>
+                </p> --}}
             </form>
         </div>
     </div>
+@endsection
 
+@push('scripts')
     <script>
         // Toggle password visibility
         (function() {
@@ -122,4 +118,4 @@
             });
         })();
     </script>
-@endsection
+@endpush

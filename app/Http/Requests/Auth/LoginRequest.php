@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Auth;
 
-use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -35,6 +34,37 @@ class LoginRequest extends FormRequest
     }
 
     /**
+     * Custom validation messages (Bahasa Indonesia).
+     *
+     * Ini yang mengubah pesan error seperti:
+     * "The login field is required." -> "Email/NIP wajib diisi."
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'login.required'    => 'Email/NIP wajib diisi.',
+            'login.string'      => 'Email/NIP harus berupa teks.',
+            'password.required' => 'Kata sandi wajib diisi.',
+            'password.string'   => 'Kata sandi harus berupa teks.',
+        ];
+    }
+
+    /**
+     * Human-friendly attribute names (opsional, untuk pesan default/aturan lain).
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+            'login'    => 'Email/NIP',
+            'password' => 'kata sandi',
+        ];
+    }
+
+    /**
      * Attempt to authenticate the request's credentials.
      *
      * @throws \Illuminate\Validation\ValidationException
@@ -43,8 +73,9 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        $login    = $this->string('login');
-        $password = $this->string('password');
+        // Ambil sebagai string biasa (bukan Stringable) agar kompatibel dengan filter_var/Auth
+        $login    = (string) $this->input('login');
+        $password = (string) $this->input('password');
 
         // Tentukan apakah input adalah email atau NIP
         $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'nip';
@@ -58,8 +89,9 @@ class LoginRequest extends FormRequest
         if (! Auth::attempt($credentials, $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
+            // Pesan error dalam Bahasa Indonesia
             throw ValidationException::withMessages([
-                'login' => trans('auth.failed'),
+                'login' => 'Login atau kata sandi salah.',
             ]);
         }
 
@@ -81,11 +113,9 @@ class LoginRequest extends FormRequest
 
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
+        // Pesan throttle dalam Bahasa Indonesia
         throw ValidationException::withMessages([
-            'login' => trans('auth.throttle', [
-                'seconds' => $seconds,
-                'minutes' => ceil($seconds / 60),
-            ]),
+            'login' => 'Terlalu banyak percobaan login. Silakan coba lagi dalam ' . $seconds . ' detik (± ' . ceil($seconds / 60) . ' menit).',
         ]);
     }
 
@@ -95,6 +125,8 @@ class LoginRequest extends FormRequest
     public function throttleKey(): string
     {
         // Gunakan input login (email atau NIP) sebagai dasar throttle key
-        return Str::transliterate(Str::lower($this->string('login')) . '|' . $this->ip());
+        $login = (string) $this->input('login');
+
+        return Str::transliterate(Str::lower($login) . '|' . $this->ip());
     }
 }

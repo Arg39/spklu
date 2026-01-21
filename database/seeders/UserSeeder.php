@@ -51,6 +51,12 @@ class UserSeeder extends Seeder
                 'role'  => 'petugas',
                 'nip'   => '0000000006',
             ],
+            [
+                'name'  => 'pabannu',
+                'email' => 'pabannu@gmail.com',
+                'role'  => 'petugas',
+                'nip'   => '0000000007',
+            ],
         ];
 
         foreach ($users as $user) {
