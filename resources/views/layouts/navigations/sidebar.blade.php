@@ -30,7 +30,8 @@
         $activeKeyNorm = $normalizeKey($activeNav);
 
         /** @var array $nav */
-        $nav = $nav ?? (include resource_path('views/layouts/navigations/nav.php'));
+        $nav = $nav ?? (require resource_path('views/layouts/navigations/nav.php'));
+
     @endphp
 
     <!-- Header: brand + toggle -->
@@ -93,6 +94,7 @@
                                             $childKey = $normalizeKey($child['activeKey'] ?? '');
                                             $childFullKey =
                                                 $groupKey && $childKey ? $groupKey . '.' . $childKey : $childKey;
+
                                             if ($activeKeyNorm === $childFullKey || $activeKeyNorm === $childKey) {
                                                 $menuOpen = true;
                                                 break;
@@ -122,6 +124,7 @@
                                                         $groupKey && $childKey
                                                             ? $groupKey . '.' . $childKey
                                                             : $childKey;
+
                                                     $isActiveChild =
                                                         $activeKeyNorm === $childFullKey ||
                                                         $activeKeyNorm === $childKey;
